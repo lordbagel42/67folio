@@ -7,7 +7,13 @@ SvelteKit 3 + Svelte 5 (runes) + Tailwind CSS 4 + shadcn-svelte (Nova style, Gei
 - Import from `src/lib` with the `#lib` alias.
 - Add shadcn-svelte components with `pnpm dlx shadcn-svelte@latest add <name>`; they land in `src/lib/components/ui`.
 - Use `<enhanced:img>` (`?enhanced` imports) for raster images so builds emit AVIF/WebP at several sizes.
-- Pushes to `main` deploy to production on Vercel; other branches get preview deployments.
+
+## Shipping
+
+- Push working changes straight to `main`. No feature branches or PRs; you are authorized to push.
+- Every push to `main` deploys to production on Vercel. After pushing, confirm the deployment is ready and https://portfolio.raygen.dev serves the change.
+- Code is either in progress (local, not on GitHub) or shipped (on `main`, deploying or deployed). Push only once it works.
+- Tests are mostly not worth it. Write as few as possible, ideally none; verify by running the app instead.
 
 ## ui-sdk
 
