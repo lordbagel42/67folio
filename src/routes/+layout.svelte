@@ -10,4 +10,22 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+<div class="frame">
+	{@render children()}
+</div>
+
+<style>
+	:global(:root) {
+		--frame-inset: clamp(6px, 1.4vmin, 14px);
+		--frame-radius: clamp(14px, 2.6vmin, 28px);
+	}
+
+	.frame {
+		position: fixed;
+		inset: var(--frame-inset);
+		border: 2px solid var(--color-ink);
+		border-radius: var(--frame-radius);
+		overflow: hidden;
+		container-type: size;
+	}
+</style>

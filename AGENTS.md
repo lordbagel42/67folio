@@ -8,6 +8,12 @@ SvelteKit 3 + Svelte 5 (runes) + Tailwind CSS 4 + shadcn-svelte (Nova style, Gei
 - Add shadcn-svelte components with `pnpm dlx shadcn-svelte@latest add <name>`; they land in `src/lib/components/ui`.
 - Use `<enhanced:img>` (`?enhanced` imports) for raster images so builds emit AVIF/WebP at several sizes.
 
+## Layout
+
+- The home page is One Stone's Disruption BLOB, redrawn as SVG in `src/lib/blob` from measurements of the official v6 artwork (`geometry.ts`). Keep it matching the original.
+- Each of the 24 competency words links to `/<slug>` (`src/routes/(blob)/[competency]`), which opens a ui-sdk Dialog over the blurred BLOB with one portrait card per experience. Up to three cards share the width; more scroll sideways.
+- Portfolio content is Markdown in `src/content/<slug>/*.md`; see `src/content/README.md`. Cards are drawn in by the cursor swarm in `src/lib/swarm`.
+
 ## Shipping
 
 - Push working changes straight to `main`. No feature branches or PRs; you are authorized to push.
