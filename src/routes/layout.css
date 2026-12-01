@@ -139,6 +139,11 @@
 	}
 	html {
 		@apply font-sans;
+		scrollbar-color: rgb(35 31 32 / 0.3) transparent;
+	}
+	::selection {
+		background: #ffdd00;
+		color: var(--color-ink);
 	}
 }
 

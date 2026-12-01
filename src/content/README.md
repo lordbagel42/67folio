@@ -13,4 +13,4 @@ date: 2026-03
 What happened, what I learned, and how I grew.
 ```
 
-Put images next to the Markdown and reference them with `./name.jpg`. Images on the same line (one paragraph) form a row; up to three fit across. Competencies without a folder show a "Coming soon" card.
+Put images next to the Markdown and reference them with `./name.jpg`. Images on the same line (one paragraph) form a row; up to three fit across. Competencies without a folder say nothing has been written yet.

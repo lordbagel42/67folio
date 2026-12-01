@@ -21,7 +21,6 @@
 	let { openSlug, morphing }: { openSlug?: string; morphing?: string } = $props();
 
 	const clipIds = [...new Set(layers.flatMap((layer) => layer.clip ?? []))] as ShapeId[];
-	const name = { text: 'RAYGEN RUPE', x: 76, y: 96, width: 690 };
 </script>
 
 <div class="blob" style:aspect-ratio="{VIEW.width} / {VIEW.height}">
@@ -36,21 +35,17 @@
 			{/each}
 		</defs>
 
-		<!-- Name, as a sticker above the title. -->
-		<g transform="translate(255 -142) rotate(-1.5)">
-			<path
-				d="M50 6H788A50 50 0 0 1 788 106H50A50 50 0 0 1 50 6Z"
-				fill={ink}
-				transform="translate(-8 8)"
-			/>
-			<path
-				d="M50 6H788A50 50 0 0 1 788 106H50A50 50 0 0 1 50 6Z"
-				fill={colors.blue}
-				stroke={ink}
-				stroke-width="8"
-			/>
-			<OutlinedText line={name} size={98} stroke={8} shadow={6} />
-		</g>
+		<!-- Name, set in the poster's condensed face on the title's left edge. -->
+		<text
+			class="font-condensed-bold"
+			x={title.lines[0].x + 6}
+			y="-34"
+			font-size="76"
+			letter-spacing="3"
+			fill={ink}
+		>
+			RAYGEN RUPE
+		</text>
 
 		<!-- Header: One Stone logo, title and subtitle. -->
 		<g transform={LOGO_TRANSFORM}>

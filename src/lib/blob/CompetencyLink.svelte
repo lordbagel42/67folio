@@ -35,6 +35,15 @@
 		>
 			{competency.name.toUpperCase()}
 		</text>
+		<rect
+			class="underline"
+			class:from-end={column.align === 'end'}
+			x="0"
+			y={capHeight + 7}
+			{width}
+			height="4"
+			fill={ink}
+		/>
 	</svg>
 </a>
 
@@ -42,11 +51,7 @@
 	.competency {
 		position: absolute;
 		display: block;
-		border-radius: 999px;
-		outline-offset: 2px;
-		transition:
-			transform 160ms ease,
-			filter 160ms ease;
+		outline: none;
 	}
 
 	.competency svg {
@@ -56,24 +61,25 @@
 		overflow: visible;
 	}
 
-	.competency text {
-		transition: fill 160ms ease;
+	.underline {
+		transform: scaleX(0);
+		transform-box: fill-box;
+		transform-origin: left;
+		transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
 
-	.competency:hover,
+	.underline.from-end {
+		transform-origin: right;
+	}
+
+	.competency:hover .underline,
+	.competency:focus-visible .underline {
+		transform: none;
+	}
+
 	.competency:focus-visible {
-		transform: translateY(-4%) scale(1.04);
-	}
-
-	.competency:hover text,
-	.competency:focus-visible text {
-		fill: white;
-		stroke: var(--color-ink);
-		stroke-width: 8px;
-		paint-order: stroke;
-	}
-
-	.competency:focus-visible {
-		outline: 3px solid var(--color-ink);
+		outline: 2px solid var(--color-ink);
+		outline-offset: 4px;
+		border-radius: 4px;
 	}
 </style>

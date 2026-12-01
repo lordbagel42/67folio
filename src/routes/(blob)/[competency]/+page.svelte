@@ -15,7 +15,7 @@
 	let { data }: PageProps = $props();
 
 	const competency = $derived(data.competency);
-	const cards = $derived(data.experiences.length ? data.experiences : [undefined]);
+	const cards = $derived(data.experiences);
 
 	// Closing goes back to the BLOB: through history when we came from it, so Back works as expected.
 	let cameFromBlob = false;
@@ -27,13 +27,6 @@
 		if (cameFromBlob) history.back();
 		else void goto(resolve('/(blob)'), { reset: false });
 	}
-
-	let title: HTMLElement | undefined = $state();
-	// Cursors fly in from the heading the word just turned into.
-	const origin = () => {
-		const r = title?.getBoundingClientRect();
-		return r ? { x: r.left + r.width / 2, y: r.bottom } : { x: innerWidth / 2, y: 0 };
-	};
 </script>
 
 <svelte:head>
@@ -51,35 +44,33 @@
 		if (!open) close();
 	}}
 >
-	<DialogContent
-		class="sheet"
-		initialFocus="content"
-		data-swarm-stage
-		style="--section: {competency.section.color}"
-	>
+	<DialogContent class="sheet" initialFocus="content" style="--section: {competency.section.color}">
 		<header>
-			<DialogDescription class="eyebrow">
-				<span class="section">{competency.section.name}</span>
-				{competency.section.question}
-			</DialogDescription>
 			<DialogTitle class="title">
-				<span bind:this={title} style:view-transition-name="competency-{competency.slug}">
+				<span style:view-transition-name="competency-{competency.slug}">
 					{competency.name}
 				</span>
 			</DialogTitle>
+			<DialogDescription class="dek">
+				{competency.section.name}: {competency.section.question}
+			</DialogDescription>
 			<DialogClose
 				aria-label="Back to the BLOB"
-				class="close inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+				class="close inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
 			>
-				<XIcon class="size-6" />
+				<XIcon class="size-5" strokeWidth={2.25} />
 			</DialogClose>
 		</header>
 
-		<div class="cards" style:--count={cards.length}>
-			{#each cards as experience, i (experience?.id ?? i)}
-				<ExperienceCard {experience} swarmOptions={{ delay: 380 + i * 160, origin }} />
-			{/each}
-		</div>
+		{#if cards.length}
+			<div class="cards" style:--count={cards.length}>
+				{#each cards as experience (experience.id)}
+					<ExperienceCard {experience} />
+				{/each}
+			</div>
+		{:else}
+			<p class="empty">Nothing written for {competency.name.toLowerCase()} yet.</p>
+		{/if}
 	</DialogContent>
 </Dialog>
 
@@ -117,20 +108,12 @@
 		text-align: center;
 	}
 
-	header :global(.eyebrow) {
+	header :global(.dek) {
 		font-family: var(--font-condensed);
 		font-weight: 500;
-		font-size: clamp(11px, 1.4vmin, 15px);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-	}
-
-	.section {
-		margin-right: 0.4em;
-		padding: 0.1em 0.6em;
-		border-radius: 999px;
-		background: var(--section);
-		font-weight: 700;
+		font-size: clamp(13px, 1.6vmin, 17px);
+		letter-spacing: 0.02em;
+		color: rgb(35 31 32 / 0.72);
 	}
 
 	header :global(.title) {
@@ -182,10 +165,18 @@
 		);
 	}
 
+	.empty {
+		align-self: center;
+		justify-self: center;
+		padding-bottom: 12vh;
+		font-family: var(--font-blob);
+		font-size: clamp(15px, 2vmin, 19px);
+		color: rgb(35 31 32 / 0.72);
+	}
+
 	@media (max-width: 680px) {
 		.cards {
 			--fit: 1;
-			scroll-snap-type: x mandatory;
 		}
 		.cards > :global(*) {
 			scroll-snap-align: center;
