@@ -25,7 +25,7 @@
 	});
 </script>
 
-<main class="stage">
+<main class="stage" class:blurred={!!page.params.competency}>
 	<div class="fit">
 		<Blob openSlug={page.params.competency} {morphing} />
 	</div>
@@ -40,6 +40,21 @@
 		position: relative;
 		width: 100cqw;
 		height: 100cqh;
+	}
+
+	/*
+	 * Behind an open competency. Applied to the BLOB rather than as the dialog's
+	 * backdrop-filter, which view transition snapshots don't capture.
+	 */
+	.blurred {
+		filter: blur(14px) saturate(1.1);
+	}
+
+	.blurred::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: rgb(255 255 255 / 0.35);
 	}
 
 	.fit {

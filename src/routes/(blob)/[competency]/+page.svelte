@@ -84,7 +84,7 @@
 </Dialog>
 
 <style>
-	/* The dialog is see-through: the BLOB stays visible, blurred, behind the cards. */
+	/* The dialog is see-through: the BLOB stays visible behind the cards. */
 	:global(.sheet) {
 		position: fixed;
 		inset: var(--frame-inset);
@@ -104,16 +104,8 @@
 	}
 
 	:global(.sheet::backdrop) {
-		background: rgb(255 255 255 / 0.35);
-		backdrop-filter: blur(14px) saturate(1.1);
-		animation: 360ms ease both backdrop-in;
-	}
-
-	@keyframes -global-backdrop-in {
-		from {
-			background: rgb(255 255 255 / 0);
-			backdrop-filter: blur(0) saturate(1);
-		}
+		/* The BLOB blurs itself (see the (blob) layout), so view transitions can capture it. */
+		background: transparent;
 	}
 
 	header {

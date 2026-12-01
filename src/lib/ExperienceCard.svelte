@@ -55,16 +55,20 @@
 		border-radius: 20px;
 		background: var(--color-card);
 		box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.3);
-		transition:
-			background-color 300ms ease,
-			border-color 300ms ease,
-			box-shadow 300ms ease;
 	}
 
+	/* Hidden until the swarm draws its outline. Hiding is instant so it never shows up in the page transition. */
 	.card:global([data-swarm='pending']) {
 		border-color: transparent;
 		background-color: transparent;
 		box-shadow: none;
+	}
+
+	.card:global([data-swarm='drawn']) {
+		transition:
+			background-color 300ms ease,
+			border-color 300ms ease,
+			box-shadow 300ms ease;
 	}
 
 	/* Sized against the card itself, so text scales with it. */
