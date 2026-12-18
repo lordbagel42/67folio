@@ -1,16 +1,18 @@
 # Portfolio content
 
-Each folder is one competency from the BLOB, named by its slug (`empathy`, `desire-to-grow`, `critical-thinking`, ...). Each Markdown file in a folder is one experience, shown as its own portrait card. Up to three sit side by side; more scroll sideways. Files are shown in name order, so prefix them `01-`, `02-`, ...
+Each folder is one competency from the BLOB, named by its slug (`grit`, `desire-to-grow`, `critical-thinking`, ...). Each Markdown file in a folder is one experience and shows as one portrait card when that competency is clicked. Up to three cards sit side by side; more scroll sideways. Files show in name order, so prefix them `01-`, `02-`, ...
 
 ```md
 ---
-title: Fixing the robotics team's drivetrain
-date: 2026-03
+title: Rebuilding the robotics drivetrain
+date: 2026-04
 ---
 
-![The robot on the practice field](./robot.jpg) ![The broken gearbox](./gearbox.jpg)
+![The stripped gearbox](./gearbox.jpg) ![The new mount](./mount.jpg)
 
 What happened, what I learned, and how I grew.
 ```
 
-Put images next to the Markdown and reference them with `./name.jpg`. Images on the same line (one paragraph) form a row; up to three fit across. Competencies without a folder say nothing has been written yet.
+Put images next to the Markdown and reference them as `./name.jpg`. Images on the same line form a row of up to three. Competencies with no files say nothing has been written yet.
+
+Pushing to `main` publishes the change. The full workflow, including image prep and checks, is in the `adding-portfolio-content` skill at `.agents/skills/adding-portfolio-content/SKILL.md`; ask an agent to "add an experience to Grit" and it will follow it.

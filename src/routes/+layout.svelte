@@ -16,15 +16,20 @@
 
 <style>
 	:global(:root) {
-		--frame-inset: clamp(6px, 1.4vmin, 14px);
-		--frame-radius: clamp(14px, 2.6vmin, 28px);
+		--frame-inset: clamp(8px, 1.2vmin, 14px);
+		--frame-radius: clamp(12px, 1.8vmin, 20px);
+	}
+
+	/* The poster is a white sheet on a dark wall, inset a few pixels from every edge. */
+	:global(html) {
+		background: var(--color-ink);
 	}
 
 	.frame {
 		position: fixed;
 		inset: var(--frame-inset);
-		border: 2px solid var(--color-ink);
 		border-radius: var(--frame-radius);
+		background: white;
 		overflow: hidden;
 		container-type: size;
 	}

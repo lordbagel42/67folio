@@ -35,11 +35,12 @@
 
 <style>
 	.stage {
-		--pad: clamp(10px, 3cqmin, 40px);
+		--pad: clamp(12px, 3cqmin, 40px);
 		--ratio: calc(2500 / 1525);
 		position: relative;
 		width: 100cqw;
 		height: 100cqh;
+		transition: filter 300ms ease;
 	}
 
 	/*
@@ -47,14 +48,7 @@
 	 * backdrop-filter, which view transition snapshots don't capture.
 	 */
 	.blurred {
-		filter: blur(14px) saturate(1.1);
-	}
-
-	.blurred::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: rgb(255 255 255 / 0.35);
+		filter: blur(10px);
 	}
 
 	.fit {
@@ -65,11 +59,22 @@
 		width: min(100cqw - var(--pad) * 2, (100cqh - var(--pad) * 2) * var(--ratio));
 	}
 
-	/* On tall, narrow screens, turn the BLOB sideways so it fills the frame. */
+	/* Tall, narrow screens: the BLOB fills the height and pans sideways, like a poster. */
 	@container (max-aspect-ratio: 1 / 1) {
+		.stage {
+			display: flex;
+			align-items: center;
+			padding: var(--pad);
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scrollbar-width: none;
+		}
+
 		.fit {
-			width: min(100cqh - var(--pad) * 2, (100cqw - var(--pad) * 2) * var(--ratio));
-			rotate: -90deg;
+			position: static;
+			flex: none;
+			translate: none;
+			width: calc((100cqh - var(--pad) * 2) * var(--ratio));
 		}
 	}
 </style>

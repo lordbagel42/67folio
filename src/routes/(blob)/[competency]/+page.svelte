@@ -56,7 +56,7 @@
 			</DialogDescription>
 			<DialogClose
 				aria-label="Back to the BLOB"
-				class="close inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+				class="close inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 			>
 				<XIcon class="size-5" strokeWidth={2.25} />
 			</DialogClose>
@@ -75,7 +75,7 @@
 </Dialog>
 
 <style>
-	/* The dialog is see-through: the BLOB stays visible behind the cards. */
+	/* The dialog dims the blurred BLOB behind it, inside the same sheet as the poster. */
 	:global(.sheet) {
 		position: fixed;
 		inset: var(--frame-inset);
@@ -87,10 +87,10 @@
 		padding: 0;
 		display: grid;
 		grid-template-rows: auto minmax(0, 1fr);
-		border: 2px solid var(--color-ink);
+		border: none;
 		border-radius: var(--frame-radius);
-		background: transparent;
-		color: var(--color-ink);
+		background: rgb(35 31 32 / 0.82);
+		color: white;
 		outline: none;
 	}
 
@@ -113,7 +113,7 @@
 		font-weight: 500;
 		font-size: clamp(13px, 1.6vmin, 17px);
 		letter-spacing: 0.02em;
-		color: rgb(35 31 32 / 0.72);
+		color: rgb(255 255 255 / 0.72);
 	}
 
 	header :global(.title) {
@@ -171,7 +171,7 @@
 		padding-bottom: 12vh;
 		font-family: var(--font-blob);
 		font-size: clamp(15px, 2vmin, 19px);
-		color: rgb(35 31 32 / 0.72);
+		color: rgb(255 255 255 / 0.8);
 	}
 
 	@media (max-width: 680px) {

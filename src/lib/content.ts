@@ -1,6 +1,7 @@
 import type { Picture } from '@sveltejs/enhanced-img';
 import { Lexer, Parser, type Token, type Tokens } from 'marked';
 import { parse as parseYaml } from 'yaml';
+import { competencyBySlug } from '#lib/competencies.ts';
 
 /**
  * Experiences live in src/content/<competency-slug>/<name>.md. Each file is one card
@@ -86,11 +87,17 @@ const experiences = new Map<string, Experience[]>();
 for (const [path, source] of Object.entries(files).sort(([a], [b]) => a.localeCompare(b))) {
 	const dir = path.slice(0, path.lastIndexOf('/'));
 	const slug = dir.slice(dir.lastIndexOf('/') + 1);
+	if (!competencyBySlug.has(slug)) {
+		throw new Error(
+			`${path}: "${slug}" is not a competency. Use one of: ${[...competencyBySlug.keys()].join(', ')}`
+		);
+	}
 	const { data, body } = splitFrontmatter(source);
+	if (!data.title) throw new Error(`${path}: add a title to the frontmatter`);
 	const list = experiences.get(slug) ?? [];
 	list.push({
 		id: path,
-		title: data.title ?? 'Untitled',
+		title: data.title,
 		date: formatDate(data.date),
 		blocks: toBlocks(body, dir, path)
 	});
