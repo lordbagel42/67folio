@@ -35,14 +35,6 @@
 
 		<h1 class="mobile-title"><span>Poetry</span><em>Portfolio</em></h1>
 
-		<div class="title-copy">
-			<p class="lede">Poems I wrote, and poems I return to.</p>
-			<p class="intro">
-				A small collection from my poetry portfolio: {minePoems.length} of my own poems and
-				{readPoems.length} I’ve kept close.
-			</p>
-		</div>
-
 		<nav class="contents" aria-label="Poetry collection">
 			<div class="group">
 				<h2 class="group-heading">
@@ -83,7 +75,7 @@
 		</nav>
 
 		<a class="start" href={resolve('/poetry/[slug]', { slug: poems[0].slug })}>
-			<span>Open the collection</span>
+			<span>Read</span>
 			<ArrowRightIcon class="size-4" strokeWidth={2.2} aria-hidden="true" />
 		</a>
 	</section>
@@ -168,6 +160,7 @@
 		display: flex;
 		min-height: 0;
 		flex-direction: column;
+		justify-content: space-between;
 		gap: clamp(1.2rem, 3.2cqh, 2.2rem);
 		overflow-y: auto;
 		padding: clamp(24px, 4.2vw, 58px) clamp(24px, 4.4vw, 64px) clamp(24px, 4cqh, 42px);
@@ -212,28 +205,6 @@
 		font-size: 0.72rem;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
-		color: rgb(35 31 32 / 0.68);
-	}
-
-	.title-copy {
-		display: grid;
-		gap: 0.7rem;
-	}
-
-	.lede {
-		max-width: 14ch;
-		font-family: var(--font-poetry);
-		font-size: clamp(1.65rem, 2.7vw, 2.55rem);
-		font-weight: 500;
-		letter-spacing: -0.015em;
-		line-height: 1.06;
-		text-wrap: balance;
-	}
-
-	.intro {
-		max-width: 36ch;
-		font-size: 0.92rem;
-		line-height: 1.6;
 		color: rgb(35 31 32 / 0.68);
 	}
 
@@ -331,7 +302,6 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		margin-top: auto;
 		padding: 0.85rem 1rem;
 		border-radius: 3px;
 		background: var(--color-ink);
@@ -404,10 +374,6 @@
 			gap: 1.4rem;
 			overflow: visible;
 			padding: 1.4rem 1.35rem 2rem;
-		}
-
-		.lede {
-			font-size: 1.85rem;
 		}
 
 		.start {
