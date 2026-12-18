@@ -1,0 +1,32 @@
+---
+title: TOSS
+subtitle: A fidget-cube slideshow remote
+context: Industrial Design · Deep Dive
+date: 2026-09
+status: published
+statusLabel: Complete
+order: 1
+theme: toss
+summary: A 3D-printed fidget-cube slideshow remote, taken from a Deep Dive to a product I still use.
+hero: ./toss-finished.webp
+heroAlt: The finished TOSS cube in my hand, its screen reading Linked.
+growth:
+  - competency: iteration
+    note: Some parts went through seven or eight versions in two days. I kept reprinting them until they actually felt nice in my hand, not just until they worked.
+  - competency: synthesis
+    note: TOSS made me pull a lot of separate things into one object: strange new CAD techniques, three different materials, modified firmware, heat-setting and melting parts together, and four printers running at once.
+  - competency: risk-taking
+    note: I tried CAD techniques that were new to me and modified my own firmware for the boards instead of sticking to what I already knew.
+  - competency: passion
+    note: I built TOSS because I love to fidget, and I wanted a fidget that was also a real slideshow remote. It still sits on my desk.
+carrying: What made the difference was a project that mattered to me and a deadline tight enough to push me without being impossible.
+updated: 2026-12
+---
+
+TOSS is a fidget-cube slideshow remote I built in Industrial Design, and it's one of the hardest things I've ever made. It took some strange, new CAD techniques, three different materials, and four 3D printers running at once to finish on time. I modified my own firmware for the boards, did a ton of testing, and heated and melted parts together to assemble it. I also made a matching red-and-white box with a dice "T" logo.
+
+Where I grew the most was iteration. Some parts went through seven or eight versions in two days. I kept reprinting them until they actually felt nice in my hand, not just until they worked.
+
+It's the first project I've carried end to end, and it feels like a real product. It still sits on my desk.
+
+![TOSS opened up mid-build, the board, battery and wiring inside the printed shell](./toss-inside.webp) ![The red and white TOSS box with its dice T logo](./toss-box.webp)
