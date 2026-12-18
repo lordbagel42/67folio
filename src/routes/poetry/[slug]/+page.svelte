@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import eb400 from '@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2?url';
+	import eb500 from '@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2?url';
+	import fira500 from '@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-500-normal.woff2?url';
+	import fira700 from '@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-700-normal.woff2?url';
 	import { onMount } from 'svelte';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
@@ -135,6 +139,10 @@
 		name="description"
 		content="{poem.title} by {poem.author}, from Raygen Rupe's poetry portfolio."
 	/>
+	<link rel="preload" href={eb400} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={eb500} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={fira500} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={fira700} as="font" type="font/woff2" crossorigin="anonymous" />
 </svelte:head>
 
 <svelte:window {onkeydown} />

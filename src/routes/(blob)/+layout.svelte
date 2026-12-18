@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import fira500 from '@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-500-normal.woff2?url';
+	import fira700 from '@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-700-normal.woff2?url';
+	import lato900 from '@fontsource/lato/files/lato-latin-900-normal.woff2?url';
+	import montserrat from '@fontsource/montserrat/files/montserrat-latin-900-normal.woff2?url';
 	import { flushSync } from 'svelte';
 	import Blob from '#lib/blob/Blob.svelte';
 	import type { LayoutProps } from './$types';
@@ -27,6 +31,13 @@
 		});
 	});
 </script>
+
+<svelte:head>
+	<link rel="preload" href={montserrat} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={lato900} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={fira500} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={fira700} as="font" type="font/woff2" crossorigin="anonymous" />
+</svelte:head>
 
 <main class="stage" class:blurred={!!page.params.competency}>
 	<div class="fit">

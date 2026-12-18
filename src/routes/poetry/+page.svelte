@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import eb400 from '@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2?url';
+	import eb400Italic from '@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2?url';
+	import eb500 from '@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2?url';
+	import fira500 from '@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-500-normal.woff2?url';
+	import fira700 from '@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-700-normal.woff2?url';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import cover from '#lib/assets/poetry-cover.jpg?enhanced';
@@ -28,6 +33,11 @@
 <svelte:head>
 	<title>Poetry Portfolio · Raygen Rupe</title>
 	<meta name="description" content="Raygen Rupe's poetry portfolio: poems written and read." />
+	<link rel="preload" href={eb400} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={eb400Italic} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={eb500} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={fira500} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={fira700} as="font" type="font/woff2" crossorigin="anonymous" />
 </svelte:head>
 
 <div class="cover">

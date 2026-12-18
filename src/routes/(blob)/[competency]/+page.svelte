@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import lato400 from '@fontsource/lato/files/lato-latin-400-normal.woff2?url';
+	import lato700 from '@fontsource/lato/files/lato-latin-700-normal.woff2?url';
 	import XIcon from '@lucide/svelte/icons/x';
 	import {
 		Dialog,
@@ -36,6 +38,10 @@
 		content="{competency.name}: how Raygen Rupe has grown in {competency.section
 			.name} at One Stone."
 	/>
+	<link rel="preload" href={lato400} as="font" type="font/woff2" crossorigin="anonymous" />
+	{#if cards.length}
+		<link rel="preload" href={lato700} as="font" type="font/woff2" crossorigin="anonymous" />
+	{/if}
 </svelte:head>
 
 <Dialog

@@ -3,19 +3,107 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
-@import '@fontsource-variable/geist';
-@import '@fontsource/montserrat/latin-900.css';
-@import '@fontsource/lato/latin-400.css';
-@import '@fontsource/lato/latin-400-italic.css';
-@import '@fontsource/lato/latin-700.css';
-@import '@fontsource/lato/latin-900.css';
-@import '@fontsource/fira-sans-condensed/latin-500.css';
-@import '@fontsource/fira-sans-condensed/latin-700.css';
-@import '@fontsource/eb-garamond/latin-400.css';
-@import '@fontsource/eb-garamond/latin-400-italic.css';
-@import '@fontsource/eb-garamond/latin-500.css';
-@import '@fontsource/eb-garamond/latin-500-italic.css';
-@import '@fontsource/eb-garamond/latin-600.css';
+/*
+ * Self-hosted typefaces. Routes preload the faces they paint first; `block`
+ * makes the browser wait for them instead of flashing and swapping fallback text.
+ */
+@font-face {
+	font-family: 'Geist Variable';
+	font-style: normal;
+	font-display: block;
+	font-weight: 100 900;
+	src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
+		format('woff2-variations');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'Montserrat';
+	font-style: normal;
+	font-display: block;
+	font-weight: 900;
+	src: url('@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-display: block;
+	font-weight: 400;
+	src: url('@fontsource/lato/files/lato-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: italic;
+	font-display: block;
+	font-weight: 400;
+	src: url('@fontsource/lato/files/lato-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-display: block;
+	font-weight: 700;
+	src: url('@fontsource/lato/files/lato-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Lato';
+	font-style: normal;
+	font-display: block;
+	font-weight: 900;
+	src: url('@fontsource/lato/files/lato-latin-900-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Fira Sans Condensed';
+	font-style: normal;
+	font-display: block;
+	font-weight: 500;
+	src: url('@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-500-normal.woff2')
+		format('woff2');
+}
+@font-face {
+	font-family: 'Fira Sans Condensed';
+	font-style: normal;
+	font-display: block;
+	font-weight: 700;
+	src: url('@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-700-normal.woff2')
+		format('woff2');
+}
+@font-face {
+	font-family: 'EB Garamond';
+	font-style: normal;
+	font-display: block;
+	font-weight: 400;
+	src: url('@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'EB Garamond';
+	font-style: italic;
+	font-display: block;
+	font-weight: 400;
+	src: url('@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'EB Garamond';
+	font-style: normal;
+	font-display: block;
+	font-weight: 500;
+	src: url('@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'EB Garamond';
+	font-style: italic;
+	font-display: block;
+	font-weight: 500;
+	src: url('@fontsource/eb-garamond/files/eb-garamond-latin-500-italic.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'EB Garamond';
+	font-style: normal;
+	font-display: block;
+	font-weight: 600;
+	src: url('@fontsource/eb-garamond/files/eb-garamond-latin-600-normal.woff2') format('woff2');
+}
 
 @custom-variant dark (&:is(.dark *));
 
