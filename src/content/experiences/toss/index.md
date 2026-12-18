@@ -14,12 +14,13 @@ growth:
   - competency: iteration
     note: Some parts went through seven or eight versions in two days. I kept reprinting them until they actually felt nice in my hand, not just until they worked.
   - competency: synthesis
-    note: TOSS made me pull a lot of separate things into one object: strange new CAD techniques, three different materials, modified firmware, heat-setting and melting parts together, and four printers running at once.
+    note: "TOSS made me pull a lot of separate things into one object: strange new CAD techniques, three different materials, modified firmware, heat-setting and melting parts together, and four printers running at once."
   - competency: risk-taking
     note: I tried CAD techniques that were new to me and modified my own firmware for the boards instead of sticking to what I already knew.
   - competency: passion
     note: I built TOSS because I love to fidget, and I wanted a fidget that was also a real slideshow remote. It still sits on my desk.
 carrying: What made the difference was a project that mattered to me and a deadline tight enough to push me without being impossible.
+differently: "I'd make it maintainable. We ran out of time, so most of it is super glued shut, and the only two screws are the ones holding the dev board, because that was the part I designed. I'd plan the wiring with real perfboard instead of evil soldering and way too much wire, and I'd add a power switch and a motion sensor. The whole point is throwing it around, and right now it can't even tell which way it's facing."
 updated: 2026-12
 ---
 
