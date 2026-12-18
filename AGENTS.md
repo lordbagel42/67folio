@@ -14,6 +14,7 @@ SvelteKit 3 + Svelte 5 (runes) + Tailwind CSS 4 + shadcn-svelte (Nova style, Gei
 - Keep the look in the BLOB's own world: its typefaces (Montserrat, Lato, Fira Sans Condensed), ink and colors. No eyebrow labels, stickers, glass, or decorative effects.
 - Each of the 24 competency words links to `/<slug>` (`src/routes/(blob)/[competency]`), which opens a ui-sdk Dialog over the blurred BLOB with one portrait card per experience. Up to three cards share the width; more scroll sideways.
 - Portfolio content is Markdown in `src/content/<slug>/*.md`. To add or change it, follow the `adding-portfolio-content` skill in `.agents/skills`.
+- Poetry lives at `/poetry` (cover, contents, reader) and in `src/content/poetry/*.md`. A discreet Index button on the BLOB opens the portfolio drawer, which links to it.
 
 ## Shipping
 

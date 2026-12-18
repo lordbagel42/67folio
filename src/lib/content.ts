@@ -8,14 +8,17 @@ import { competencyBySlug } from '#lib/competencies.ts';
  * in that competency's page; files are ordered by name. Images sit next to the
  * Markdown and are referenced relatively, like ![A robot](./robot.jpg).
  */
-const files = import.meta.glob<string>('/src/content/*/*.md', {
+const files = import.meta.glob<string>(['/src/content/*/*.md', '!/src/content/poetry/*.md'], {
 	eager: true,
 	query: '?raw',
 	import: 'default'
 });
 
 const images = import.meta.glob<Picture>(
-	'/src/content/*/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp}',
+	[
+		'/src/content/*/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp}',
+		'!/src/content/poetry/*.{avif,gif,heif,jpeg,jpg,png,tiff,webp}'
+	],
 	{ eager: true, query: { enhanced: true, w: '1600;1000;600' }, import: 'default' }
 );
 

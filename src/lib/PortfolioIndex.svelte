@@ -1,0 +1,354 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
+	import XIcon from '@lucide/svelte/icons/x';
+	import {
+		Drawer,
+		DrawerBackdrop,
+		DrawerClose,
+		DrawerContent,
+		DrawerDescription,
+		DrawerTitle,
+		DrawerTrigger
+	} from '@ui-sdk/svelte/drawer';
+	import cover from '#lib/assets/poetry-cover.jpg?enhanced';
+	import { poems } from '#lib/poetry.ts';
+
+	let open = $state(false);
+</script>
+
+<Drawer bind:open side="right">
+	<DrawerTrigger class="index-tab" aria-label="Open portfolio index">
+		<span class="index-mark" aria-hidden="true"></span>
+		Index
+		<ArrowUpRightIcon class="size-3.5" strokeWidth={2.4} aria-hidden="true" />
+	</DrawerTrigger>
+	<DrawerBackdrop class="index-backdrop" />
+	<DrawerContent class="index-sheet" initialFocus="content">
+		<div class="sheet-top">
+			<p class="sheet-owner">Raygen Rupe</p>
+			<DrawerClose aria-label="Close portfolio index" class="sheet-close">
+				<XIcon class="size-4" strokeWidth={2.2} aria-hidden="true" />
+			</DrawerClose>
+		</div>
+
+		<div class="sheet-scroll">
+			<header class="sheet-head">
+				<DrawerTitle class="sheet-title">Portfolio index</DrawerTitle>
+				<DrawerDescription class="sheet-desc">
+					The BLOB is the map. Here is what else lives in the portfolio.
+				</DrawerDescription>
+			</header>
+
+			<section class="shelf" aria-labelledby="shelf-collections">
+				<h3 id="shelf-collections" class="shelf-label">Collections</h3>
+				<a class="poetry-link" href={resolve('/poetry')}>
+					<span class="poetry-art">
+						<enhanced:img src={cover} alt="" sizes="104px" />
+					</span>
+					<span class="poetry-copy">
+						<span class="poetry-title">Poetry Portfolio</span>
+						<span class="poetry-sub">{poems.length} poems written and read</span>
+						<span class="poetry-go">
+							Open the collection
+							<ArrowUpRightIcon class="size-3.5" strokeWidth={2.2} aria-hidden="true" />
+						</span>
+					</span>
+				</a>
+			</section>
+
+			<section class="shelf" aria-labelledby="shelf-about">
+				<h3 id="shelf-about" class="shelf-label">About this portfolio</h3>
+				<p class="about-copy">
+					Raygen Rupe’s One Stone portfolio. The Disruption BLOB tracks growth across Mindset,
+					Knowledge, Voice, Creativity, and Skills.
+				</p>
+				<p class="colophon">SvelteKit · ui-sdk · Vercel</p>
+			</section>
+		</div>
+
+		<div class="sheet-foot">
+			<DrawerClose class="sheet-done">Back to the BLOB</DrawerClose>
+		</div>
+	</DrawerContent>
+</Drawer>
+
+<style>
+	:global(.index-tab) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.42rem 0.58rem 0.38rem;
+		border: 1px solid var(--color-ink);
+		border-radius: 3px;
+		background: var(--color-ink);
+		color: #fff7e8;
+		font-family: var(--font-condensed);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.15em;
+		line-height: 1;
+		text-transform: uppercase;
+		box-shadow: 0 2px 0 rgb(35 31 32 / 0.18);
+		cursor: pointer;
+		transition:
+			translate 160ms ease,
+			background-color 160ms ease,
+			border-color 160ms ease;
+	}
+
+	:global(.index-tab:hover),
+	:global(.index-tab:focus-visible),
+	:global(.index-tab[data-open]) {
+		translate: 0 -2px;
+		border-color: #c0391f;
+		background: #c0391f;
+	}
+
+	:global(.index-tab:focus-visible) {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 3px;
+	}
+
+	.index-mark {
+		width: 0.42rem;
+		height: 0.42rem;
+		border-radius: 999px;
+		background: #f4c34f;
+	}
+
+	:global(.index-backdrop) {
+		background: rgb(35 31 32 / 0.58);
+	}
+
+	:global(.index-sheet) {
+		width: min(430px, calc(100vw - 24px));
+		height: calc(100dvh - var(--frame-inset) * 2);
+		margin-block: var(--frame-inset);
+		margin-right: var(--frame-inset);
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		border-radius: var(--frame-radius);
+		background: #f7f1e3;
+		color: var(--color-ink);
+		font-family: var(--font-blob);
+		box-shadow: -18px 0 50px rgb(0 0 0 / 0.22);
+	}
+
+	.sheet-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1.1rem 1.4rem 0.9rem;
+		border-bottom: 1px solid rgb(35 31 32 / 0.14);
+	}
+
+	.sheet-owner {
+		font-family: var(--font-condensed);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	:global(.sheet-close) {
+		display: inline-flex;
+		width: 2.15rem;
+		height: 2.15rem;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid rgb(35 31 32 / 0.22);
+		border-radius: 999px;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		transition:
+			background-color 150ms ease,
+			border-color 150ms ease;
+	}
+
+	:global(.sheet-close:hover) {
+		border-color: var(--color-ink);
+		background: rgb(35 31 32 / 0.08);
+	}
+
+	.sheet-scroll {
+		display: flex;
+		min-height: 0;
+		flex: 1;
+		flex-direction: column;
+		gap: 2rem;
+		overflow-y: auto;
+		padding: 1.7rem 1.4rem 1.6rem;
+	}
+
+	.sheet-head {
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	:global(.sheet-title) {
+		font-family: var(--font-poetry);
+		font-size: clamp(2.3rem, 7vw, 3.1rem);
+		font-weight: 500;
+		letter-spacing: -0.025em;
+		line-height: 0.98;
+	}
+
+	:global(.sheet-desc) {
+		max-width: 28ch;
+		font-size: 0.94rem;
+		line-height: 1.55;
+		color: rgb(35 31 32 / 0.68);
+	}
+
+	.shelf {
+		display: grid;
+		gap: 0.8rem;
+	}
+
+	.shelf-label {
+		font-family: var(--font-condensed);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: rgb(35 31 32 / 0.7);
+	}
+
+	.poetry-link {
+		display: grid;
+		grid-template-columns: 6.5rem minmax(0, 1fr);
+		overflow: hidden;
+		border-radius: 10px;
+		background: var(--color-ink);
+		color: #fff7e8;
+		text-decoration: none;
+		transition:
+			translate 180ms ease,
+			box-shadow 180ms ease;
+	}
+
+	.poetry-link:hover,
+	.poetry-link:focus-visible {
+		translate: 0 -2px;
+		box-shadow: 0 10px 26px -14px rgb(35 31 32 / 0.6);
+	}
+
+	.poetry-link:focus-visible {
+		outline: 2px solid #c0391f;
+		outline-offset: 3px;
+	}
+
+	.poetry-art {
+		display: block;
+		overflow: hidden;
+		background: #ed492b;
+	}
+
+	.poetry-art :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 58% 62%;
+	}
+
+	.poetry-copy {
+		display: flex;
+		min-width: 0;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 1rem 1rem 0.95rem;
+	}
+
+	.poetry-title {
+		font-family: var(--font-poetry);
+		font-size: 1.55rem;
+		font-weight: 500;
+		letter-spacing: -0.015em;
+		line-height: 1;
+	}
+
+	.poetry-sub {
+		font-family: var(--font-condensed);
+		font-size: 0.76rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: rgb(255 247 232 / 0.65);
+	}
+
+	.poetry-go {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		margin-top: 0.4rem;
+		font-family: var(--font-condensed);
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: #f4c34f;
+	}
+
+	.about-copy {
+		max-width: 38ch;
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.colophon {
+		font-family: var(--font-condensed);
+		font-size: 0.72rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: rgb(35 31 32 / 0.7);
+	}
+
+	.sheet-foot {
+		padding: 0.95rem 1.4rem 1.15rem;
+		border-top: 1px solid rgb(35 31 32 / 0.14);
+	}
+
+	:global(.sheet-done) {
+		display: inline-flex;
+		width: 100%;
+		align-items: center;
+		justify-content: center;
+		padding: 0.72rem 1rem;
+		border: 1px solid var(--color-ink);
+		border-radius: 4px;
+		background: transparent;
+		color: var(--color-ink);
+		font-family: var(--font-condensed);
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		cursor: pointer;
+		transition:
+			background-color 150ms ease,
+			color 150ms ease;
+	}
+
+	:global(.sheet-done:hover) {
+		background: var(--color-ink);
+		color: #fff7e8;
+	}
+
+	:global(.sheet-close:focus-visible),
+	:global(.sheet-done:focus-visible) {
+		outline: 2px solid #c0391f;
+		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(.index-tab),
+		:global(.sheet-close),
+		.poetry-link,
+		:global(.sheet-done) {
+			transition: none;
+		}
+	}
+</style>

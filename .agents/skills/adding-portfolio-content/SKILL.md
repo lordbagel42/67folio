@@ -1,6 +1,6 @@
 ---
 name: adding-portfolio-content
-description: Adds, edits, or removes experiences on Raygen's One Stone portfolio (portfolio.raygen.dev), the cards that open when a Disruption BLOB competency is clicked. Use when asked to add an experience, story, photos, or write-up to a competency such as Grit or Ideation, or to change existing portfolio content.
+description: Adds, edits, or removes experiences and poems on Raygen's One Stone portfolio (portfolio.raygen.dev), the cards that open when a Disruption BLOB competency is clicked and the poetry portfolio at /poetry. Use when asked to add an experience, story, photos, or write-up to a competency such as Grit or Ideation, to add or edit a poem, or to change existing portfolio content.
 ---
 
 # Adding portfolio content
@@ -39,6 +39,26 @@ What I'd do differently, and how this shows growth in grit.
 - Put images next to the Markdown and reference them as `./name.jpg`. The build makes AVIF and WebP versions, so commit the original JPG, PNG, or WebP. Convert iPhone HEIC photos first: `magick photo.heic -quality 85 photo.jpg`.
 - Shrink anything over 3000 px on the long side before committing: `magick photo.jpg -resize '3000x3000>' photo.jpg`.
 - To save an image someone attached in an Amp thread, use `amp files get <attachment-url> -o src/content/<slug>/<name>.jpg`.
+
+## Poetry portfolio
+
+Poems are separate from competency experiences. Each poem is `src/content/poetry/<NN>-<short-name>.md`:
+
+```md
+---
+title: Cold is wet
+author: Raygen Rupe
+collection: mine
+---
+
+Is the thing that soak
+It envelopes
+```
+
+- `title` and `author` are required. `collection` is `mine` for Raygen's own poems or `read` for poems by other poets.
+- Files show in name order, so keep the `NN-` prefixes.
+- The body is plain text, not Markdown. Blank lines separate stanzas; line breaks and leading spaces are preserved, so keep the poem's indentation.
+- Adding a file updates the cover at `/poetry`, the contents, and the reader at `/poetry/<slug>` automatically. No image is needed.
 
 ## Writing the content
 

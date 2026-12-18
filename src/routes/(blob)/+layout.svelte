@@ -11,10 +11,13 @@
 	let morphing: string | undefined = $state();
 
 	onNavigate((navigation) => {
+		const toCompetency = navigation.to?.params?.competency;
+		const fromCompetency = navigation.from?.params?.competency;
+		if (!toCompetency && !fromCompetency) return;
 		if (!document.startViewTransition) return;
 		// Only that one word takes part in the transition; the rest stay under the blur.
 		flushSync(() => {
-			morphing = navigation.to?.params?.competency ?? navigation.from?.params?.competency;
+			morphing = toCompetency ?? fromCompetency;
 		});
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {

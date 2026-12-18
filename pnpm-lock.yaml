@@ -115,6 +115,9 @@ importers:
       '@fontsource-variable/geist':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/eb-garamond':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/fira-sans-condensed':
         specifier: ^5.3.0
         version: 5.3.0
@@ -261,6 +264,9 @@ packages:
 
   '@fontsource-variable/geist@5.3.0':
     resolution: {integrity: sha512-j0m+vLQuG5XAYoHtGCVu0spvlGreR3EzpECUVzkFmI1mTVnAO38l/NEPDCFgZ177JxzYJCLSmTQibIiYPilGrA==}
+
+  '@fontsource/eb-garamond@5.3.1':
+    resolution: {integrity: sha512-rKimc2/mIGE1pYiEr9AlORAUh53rpw1xFcbE98BDNnFo8b8J6mofOwxO+fdtTxmCQEX2Kj6JI5vRCMAhLZjdog==}
 
   '@fontsource/fira-sans-condensed@5.3.0':
     resolution: {integrity: sha512-aYiPJnAwfvhHW1Yra+YPGdFvhvJhQax1wHb6aa6979ixPe51CspvxgZTJ8JNfIs3Gu7UcclUl6d2MuDnw1wsdg==}
@@ -1769,6 +1775,8 @@ snapshots:
       levn: 0.4.1
 
   '@fontsource-variable/geist@5.3.0': {}
+
+  '@fontsource/eb-garamond@5.3.1': {}
 
   '@fontsource/fira-sans-condensed@5.3.0': {}
 
