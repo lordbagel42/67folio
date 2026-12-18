@@ -9,4 +9,4 @@ TOSS is a fidget-cube slideshow remote I built in Industrial Design, and it's on
 
 Where I grew the most was iteration. Some parts went through seven or eight versions in two days. I kept reprinting them until they actually felt nice in my hand, not just until they worked.
 
-It's the first project I've carried end to end, and it feels like a real product. It still sits on my desk. What made the difference was a project that mattered to me and a deadline tight enough to push me without being impossible.
+It's the first thing I've built end to end, and the first project I tried to treat as a product. It still sits on my desk. What made the difference was a project that mattered to me and a deadline tight enough to push me without being impossible.
