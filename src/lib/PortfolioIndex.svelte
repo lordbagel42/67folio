@@ -12,7 +12,6 @@
 		DrawerTrigger
 	} from '@ui-sdk/svelte/drawer';
 	import cover from '#lib/assets/poetry-cover.jpg?enhanced';
-	import { poems } from '#lib/poetry.ts';
 
 	let open = $state(false);
 </script>
@@ -35,9 +34,7 @@
 		<div class="sheet-scroll">
 			<header class="sheet-head">
 				<DrawerTitle class="sheet-title">Portfolio index</DrawerTitle>
-				<DrawerDescription class="sheet-desc">
-					The BLOB is the map. Here is what else lives in the portfolio.
-				</DrawerDescription>
+				<DrawerDescription class="sheet-desc">Beyond the BLOB.</DrawerDescription>
 			</header>
 
 			<section class="shelf" aria-labelledby="shelf-collections">
@@ -48,23 +45,28 @@
 					</span>
 					<span class="poetry-copy">
 						<span class="poetry-title">Poetry Portfolio</span>
-						<span class="poetry-sub">{poems.length} poems written and read</span>
+						<span class="poetry-sub">A small collection</span>
 						<span class="poetry-go">
-							Open the collection
+							Enter
 							<ArrowUpRightIcon class="size-3.5" strokeWidth={2.2} aria-hidden="true" />
 						</span>
 					</span>
 				</a>
 			</section>
 
-			<section class="shelf" aria-labelledby="shelf-about">
-				<h3 id="shelf-about" class="shelf-label">About this portfolio</h3>
-				<p class="about-copy">
-					Raygen Rupe’s One Stone portfolio. The Disruption BLOB tracks growth across Mindset,
-					Knowledge, Voice, Creativity, and Skills.
-				</p>
-				<p class="colophon">SvelteKit · ui-sdk · Vercel</p>
-			</section>
+			<div class="imprint">
+				<svg class="imprint-mark" viewBox="0 0 96 40" aria-hidden="true">
+					<circle cx="62" cy="13" r="8" fill="#ed492b" />
+					<path
+						d="M2 36 L28 14 L44 28 L55 18 L94 36"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linejoin="round"
+					/>
+				</svg>
+				<p class="imprint-line">Raygen Rupe <span>·</span> <em>One Stone</em></p>
+			</div>
 		</div>
 
 		<div class="sheet-foot">
@@ -292,18 +294,32 @@
 		color: #f4c34f;
 	}
 
-	.about-copy {
-		max-width: 38ch;
-		font-size: 0.95rem;
-		line-height: 1.6;
+	.imprint {
+		display: grid;
+		gap: 0.65rem;
+		margin-top: auto;
+		padding-top: 1.5rem;
 	}
 
-	.colophon {
-		font-family: var(--font-condensed);
-		font-size: 0.72rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: rgb(35 31 32 / 0.7);
+	.imprint-mark {
+		width: 4.8rem;
+		height: auto;
+		color: var(--color-ink);
+	}
+
+	.imprint-line {
+		font-family: var(--font-poetry);
+		font-size: 1.05rem;
+		line-height: 1.2;
+		color: rgb(35 31 32 / 0.72);
+	}
+
+	.imprint-line span {
+		color: rgb(35 31 32 / 0.4);
+	}
+
+	.imprint-line em {
+		font-style: italic;
 	}
 
 	.sheet-foot {
