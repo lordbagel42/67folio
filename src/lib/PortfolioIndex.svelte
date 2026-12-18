@@ -46,7 +46,6 @@
 					</span>
 					<span class="poetry-copy">
 						<span class="poetry-title">Poetry Portfolio</span>
-						<span class="poetry-sub">A small collection</span>
 						<span class="poetry-go">
 							Enter
 							<ArrowUpRightIcon class="size-3.5" strokeWidth={2.2} aria-hidden="true" />
@@ -303,14 +302,6 @@
 		font-weight: 500;
 		letter-spacing: -0.015em;
 		line-height: 1;
-	}
-
-	.poetry-sub {
-		font-family: var(--font-condensed);
-		font-size: 0.76rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: rgb(255 247 232 / 0.65);
 	}
 
 	.poetry-go {
