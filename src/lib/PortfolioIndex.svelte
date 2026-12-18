@@ -18,9 +18,10 @@
 
 <Drawer bind:open side="right">
 	<DrawerTrigger class="index-tab" aria-label="Open portfolio index">
-		<span class="index-mark" aria-hidden="true"></span>
-		Index
-		<ArrowUpRightIcon class="size-3.5" strokeWidth={2.4} aria-hidden="true" />
+		<span class="index-mark" aria-hidden="true">
+			<i></i><i></i><i></i><i></i>
+		</span>
+		<span>Index</span>
 	</DrawerTrigger>
 	<DrawerBackdrop class="index-backdrop" />
 	<DrawerContent class="index-sheet" initialFocus="content">
@@ -78,33 +79,43 @@
 <style>
 	:global(.index-tab) {
 		display: inline-flex;
+		min-height: 44px;
 		align-items: center;
-		gap: 0.4rem;
-		padding: 0.42rem 0.58rem 0.38rem;
-		border: 1px solid var(--color-ink);
-		border-radius: 3px;
-		background: var(--color-ink);
-		color: #fff7e8;
+		gap: 0.55rem;
+		padding: 0 0.75rem;
+		border: 0;
+		border-radius: 6px;
+		background: transparent;
+		color: var(--color-ink);
 		font-family: var(--font-condensed);
-		font-size: 0.7rem;
+		font-size: 0.76rem;
 		font-weight: 700;
-		letter-spacing: 0.15em;
+		letter-spacing: 0.17em;
 		line-height: 1;
 		text-transform: uppercase;
-		box-shadow: 0 2px 0 rgb(35 31 32 / 0.18);
 		cursor: pointer;
 		transition:
 			translate 160ms ease,
 			background-color 160ms ease,
-			border-color 160ms ease;
+			color 160ms ease;
+	}
+
+	@media (max-width: 720px) {
+		:global(.index-tab) {
+			border: 1px solid rgb(35 31 32 / 0.18);
+			border-radius: 999px;
+			background: #fffdf7;
+			box-shadow: 0 4px 14px rgb(0 0 0 / 0.16);
+			padding: 0 0.85rem;
+		}
 	}
 
 	:global(.index-tab:hover),
 	:global(.index-tab:focus-visible),
 	:global(.index-tab[data-open]) {
 		translate: 0 -2px;
-		border-color: #c0391f;
-		background: #c0391f;
+		background: var(--color-ink);
+		color: #fff7e8;
 	}
 
 	:global(.index-tab:focus-visible) {
@@ -113,10 +124,31 @@
 	}
 
 	.index-mark {
-		width: 0.42rem;
-		height: 0.42rem;
-		border-radius: 999px;
-		background: #f4c34f;
+		display: grid;
+		grid-template-columns: repeat(2, 4px);
+		grid-auto-rows: 4px;
+		gap: 1px;
+	}
+
+	.index-mark i {
+		display: block;
+		border-radius: 1px;
+	}
+
+	.index-mark i:nth-child(1) {
+		background: #36afc5;
+	}
+
+	.index-mark i:nth-child(2) {
+		background: #d7df23;
+	}
+
+	.index-mark i:nth-child(3) {
+		background: #ffdd00;
+	}
+
+	.index-mark i:nth-child(4) {
+		background: #d93334;
 	}
 
 	:global(.index-backdrop) {
