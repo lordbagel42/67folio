@@ -1,7 +1,14 @@
 <script lang="ts">
-	import type { Experience } from '#lib/content.ts';
+	import Maximize2Icon from '@lucide/svelte/icons/maximize-2';
+	import type { ContentImage, Experience } from '#lib/content.ts';
 
-	let { experience }: { experience: Experience } = $props();
+	let {
+		experience,
+		onzoom
+	}: {
+		experience: Experience;
+		onzoom?: (images: ContentImage[], index: number) => void;
+	} = $props();
 </script>
 
 <!-- One experience behind a competency, as a portrait card. -->
@@ -13,18 +20,24 @@
 		</header>
 		{#each experience.blocks as block, i (i)}
 			{#if block.kind === 'images'}
-				<div
-					class="gallery"
-					class:single={block.images.length === 1}
-					style:--columns={Math.min(block.images.length, 3)}
-				>
+				<div class="gallery">
 					{#each block.images as image, j (j)}
 						<figure>
-							<enhanced:img
-								src={image.picture}
-								alt={image.alt}
-								sizes="(min-width: 900px) 30vw, 90vw"
-							/>
+							<button
+								type="button"
+								class="image-button"
+								aria-label={`Enlarge image: ${image.alt}`}
+								onclick={() => onzoom?.(block.images, j)}
+							>
+								<enhanced:img
+									src={image.picture}
+									alt={image.alt}
+									sizes="(min-width: 900px) 480px, 92vw"
+								/>
+								<span class="zoom-hint" aria-hidden="true">
+									<Maximize2Icon class="size-4" strokeWidth={2.2} />
+								</span>
+							</button>
 						</figure>
 					{/each}
 				</div>
@@ -83,28 +96,72 @@
 
 	.gallery {
 		display: grid;
-		grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-		gap: 0.5em;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.85em;
 		margin: 1.2em 0;
 	}
 
 	figure {
 		margin: 0;
 		overflow: hidden;
-		border-radius: 6px;
+		border-radius: 8px;
 		background: #efede8;
 	}
 
-	figure :global(img) {
+	.image-button {
+		position: relative;
 		display: block;
 		width: 100%;
-		height: 100%;
-		aspect-ratio: 1;
-		object-fit: cover;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: zoom-in;
 	}
 
-	.single figure :global(img) {
-		aspect-ratio: 16 / 10;
+	.image-button:focus-visible {
+		outline: 2px solid var(--color-ink);
+		outline-offset: 2px;
+	}
+
+	.image-button :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		object-fit: cover;
+		transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.image-button:hover :global(img),
+	.image-button:focus-visible :global(img) {
+		transform: scale(1.015);
+	}
+
+	.zoom-hint {
+		position: absolute;
+		right: 0.55em;
+		bottom: 0.55em;
+		display: inline-flex;
+		width: 2em;
+		height: 2em;
+		align-items: center;
+		justify-content: center;
+		border-radius: 999px;
+		background: rgb(35 31 32 / 0.62);
+		color: white;
+		opacity: 0.85;
+		transition: opacity 160ms ease;
+	}
+
+	.image-button:hover .zoom-hint,
+	.image-button:focus-visible .zoom-hint {
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.image-button :global(img),
+		.zoom-hint {
+			transition: none;
+		}
 	}
 
 	.card :global(p),

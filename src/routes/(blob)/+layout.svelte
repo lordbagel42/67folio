@@ -1,35 +1,13 @@
 <script lang="ts">
-	import { onNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import fira500 from '@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-500-normal.woff2?url';
 	import fira700 from '@fontsource/fira-sans-condensed/files/fira-sans-condensed-latin-700-normal.woff2?url';
 	import lato900 from '@fontsource/lato/files/lato-latin-900-normal.woff2?url';
 	import montserrat from '@fontsource/montserrat/files/montserrat-latin-900-normal.woff2?url';
-	import { flushSync } from 'svelte';
 	import Blob from '#lib/blob/Blob.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
-
-	// The competency whose word morphs into the page heading (or back) during a navigation.
-	let morphing: string | undefined = $state();
-
-	onNavigate((navigation) => {
-		const toCompetency = navigation.to?.params?.competency;
-		const fromCompetency = navigation.from?.params?.competency;
-		if (!toCompetency && !fromCompetency) return;
-		if (!document.startViewTransition) return;
-		// Only that one word takes part in the transition; the rest stay under the blur.
-		flushSync(() => {
-			morphing = toCompetency ?? fromCompetency;
-		});
-		return new Promise((resolve) => {
-			document.startViewTransition(async () => {
-				resolve();
-				await navigation.complete;
-			});
-		});
-	});
 </script>
 
 <svelte:head>
@@ -41,7 +19,7 @@
 
 <main class="stage" class:blurred={!!page.params.competency}>
 	<div class="fit">
-		<Blob openSlug={page.params.competency} {morphing} />
+		<Blob />
 	</div>
 </main>
 
@@ -54,7 +32,9 @@
 		position: relative;
 		width: 100cqw;
 		height: 100cqh;
-		transition: filter 300ms ease;
+		filter: blur(0px);
+		transition: filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: filter;
 	}
 
 	/*
@@ -89,6 +69,12 @@
 			flex: none;
 			translate: none;
 			width: calc((100cqh - var(--pad) * 2) * var(--ratio));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.stage {
+			transition: none;
 		}
 	}
 </style>

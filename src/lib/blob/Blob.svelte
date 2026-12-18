@@ -18,8 +18,6 @@
 	} from './geometry';
 	import { LOGO_MARK, LOGO_TRANSFORM, LOGO_WORDMARK } from './logo';
 
-	let { openSlug, morphing }: { openSlug?: string; morphing?: string } = $props();
-
 	const clipIds = [...new Set(layers.flatMap((layer) => layer.clip ?? []))] as ShapeId[];
 </script>
 
@@ -107,10 +105,7 @@
 	</svg>
 
 	{#each competencies as competency (competency.slug)}
-		<CompetencyLink
-			{competency}
-			morph={competency.slug === morphing && competency.slug !== openSlug}
-		/>
+		<CompetencyLink {competency} />
 	{/each}
 </div>
 

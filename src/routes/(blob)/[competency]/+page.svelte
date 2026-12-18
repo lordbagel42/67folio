@@ -12,12 +12,16 @@
 		DialogTitle
 	} from '@ui-sdk/svelte/dialog';
 	import ExperienceCard from '#lib/ExperienceCard.svelte';
+	import Lightbox from '#lib/Lightbox.svelte';
+	import type { ContentImage } from '#lib/content.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	const competency = $derived(data.competency);
 	const cards = $derived(data.experiences);
+
+	let zoomed = $state<{ images: ContentImage[]; index: number } | null>(null);
 
 	// Closing goes back to the BLOB: through history when we came from it, so Back works as expected.
 	let cameFromBlob = false;
@@ -26,8 +30,17 @@
 	});
 
 	function close() {
+		zoomed = null;
 		if (cameFromBlob) history.back();
 		else void goto(resolve('/(blob)'), { reset: false });
+	}
+
+	function onSheetClick(event: MouseEvent) {
+		if (zoomed) return;
+		const target = event.target as HTMLElement | null;
+		if (!target) return;
+		if (target.closest('.card, .title, .dek, .close, button, a')) return;
+		close();
 	}
 </script>
 
@@ -50,12 +63,15 @@
 		if (!open) close();
 	}}
 >
-	<DialogContent class="sheet" initialFocus="content" style="--section: {competency.section.color}">
+	<DialogContent
+		class="sheet"
+		initialFocus="content"
+		style="--section: {competency.section.color}"
+		onclick={onSheetClick}
+	>
 		<header>
 			<DialogTitle class="title">
-				<span style:view-transition-name="competency-{competency.slug}">
-					{competency.name}
-				</span>
+				<span>{competency.name}</span>
 			</DialogTitle>
 			<DialogDescription class="dek">
 				{competency.section.name}: {competency.section.question}
@@ -71,11 +87,23 @@
 		{#if cards.length}
 			<div class="cards" style:--count={cards.length}>
 				{#each cards as experience (experience.id)}
-					<ExperienceCard {experience} />
+					<ExperienceCard
+						{experience}
+						onzoom={(images: ContentImage[], index: number) => (zoomed = { images, index })}
+					/>
 				{/each}
 			</div>
 		{:else}
 			<p class="empty">Nothing written for {competency.name.toLowerCase()} yet.</p>
+		{/if}
+
+		{#if zoomed}
+			<Lightbox
+				images={zoomed.images}
+				index={zoomed.index}
+				onindex={(index: number) => (zoomed = { ...zoomed!, index })}
+				onclose={() => (zoomed = null)}
+			/>
 		{/if}
 	</DialogContent>
 </Dialog>

@@ -3,7 +3,7 @@
 	import type { Competency } from '#lib/competencies.ts';
 	import { competencyText, pctX, pctY, pctW, pctH, ink } from './geometry';
 
-	let { competency, morph }: { competency: Competency; morph: boolean } = $props();
+	let { competency }: { competency: Competency } = $props();
 
 	const pad = 9;
 	const { capHeight, size, pitch } = competencyText;
@@ -21,7 +21,6 @@
 	style:top={pctY(top - pad)}
 	style:width={pctW(width + pad * 2)}
 	style:height={pctH(capHeight + pad * 2)}
-	style:view-transition-name={morph ? `competency-${competency.slug}` : undefined}
 >
 	<svg viewBox="{-pad} {-pad} {width + pad * 2} {capHeight + pad * 2}" aria-hidden="true">
 		<text
