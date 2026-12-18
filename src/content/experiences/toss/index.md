@@ -19,6 +19,8 @@ growth:
     note: I tried CAD techniques that were new to me and modified my own firmware for the boards instead of sticking to what I already knew.
   - competency: passion
     note: I built TOSS because I love to fidget, and I wanted a fidget that was also a real slideshow remote. It still sits on my desk.
+  - competency: collaboration
+    note: "Parker designed some parts to be glued together, and I thought that was really dumb. But we didn't have time for me to be picky about screws and make him redesign it, so I just asked what color he wanted it printed in and moved on. Not every fight is worth it when the deadline's real."
 carrying: What made the difference was a project that mattered to me and a deadline tight enough to push me without being impossible.
 differently: "I'd make it maintainable. We ran out of time, so most of it is super glued shut, and the only two screws are the ones holding the dev board, because that was the part I designed. I'd plan the wiring with real perfboard instead of evil soldering and way too much wire, and I'd add a power switch and a motion sensor. The whole point is throwing it around, and right now it can't even tell which way it's facing."
 updated: 2026-12
