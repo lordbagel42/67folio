@@ -24,7 +24,7 @@ differently: "I'd make it maintainable. We ran out of time, so most of it is sup
 updated: 2026-12
 ---
 
-TOSS is a fidget-cube slideshow remote I built in Industrial Design, and it's one of the hardest things I've ever made. It took some strange, new CAD techniques, three different materials, and four 3D printers running at once to finish on time. I modified my own firmware for the boards, did a ton of testing, and heated and melted parts together to assemble it. I also made a matching red-and-white box with a dice "T" logo.
+TOSS is a fidget-cube slideshow remote I built in Industrial Design, and it's one of the hardest things I've ever made. It took some strange, new CAD techniques, three different materials, and four 3D printers running at once to finish on time. I modified my own firmware for the boards, did a ton of testing, and heated and melted parts together to assemble it. I built it with my brother Parker and Owen Barlow. Parker did CAD on parts like the dial, made the logo, and picked the colors with Owen. Owen was where all our design theming came from: he designed the red-and-white box with the dice "T" logo, fine-tuned how it looked, and made our pitch slides.
 
 Where I grew the most was iteration. Some parts went through seven or eight versions in two days. I kept reprinting them until they actually felt nice in my hand, not just until they worked.
 
