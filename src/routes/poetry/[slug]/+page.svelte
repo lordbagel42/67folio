@@ -69,7 +69,10 @@
 		) {
 			return;
 		}
-		if (event.key === 'ArrowLeft' && previous) {
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			void goto(resolve('/(blob)'));
+		} else if (event.key === 'ArrowLeft' && previous) {
 			event.preventDefault();
 			turn(-1);
 		} else if (event.key === 'ArrowRight' && next) {

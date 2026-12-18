@@ -1,10 +1,29 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import cover from '#lib/assets/poetry-cover.jpg?enhanced';
 	import { minePoems, poems, readPoems } from '#lib/poetry.ts';
+
+	function onkeydown(event: KeyboardEvent) {
+		if (
+			event.defaultPrevented ||
+			event.metaKey ||
+			event.ctrlKey ||
+			event.altKey ||
+			event.shiftKey
+		) {
+			return;
+		}
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			void goto(resolve('/(blob)'));
+		}
+	}
 </script>
+
+<svelte:window {onkeydown} />
 
 <svelte:head>
 	<title>Poetry Portfolio · Raygen Rupe</title>
