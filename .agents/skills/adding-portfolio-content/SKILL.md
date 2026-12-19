@@ -68,4 +68,4 @@ This is Raygen's personal portfolio of his own growth. Write only from what he g
 
 1. Run `pnpm build`. It fails with a clear message on a misspelled folder, a missing `title`, or an image path that doesn't exist.
 2. Look at the card: run `pnpm dev`, open `/<slug>`, and check the text fits and the photos crop well. Images are shown square in rows of two or three and 16:10 when alone, so check that faces and subjects stay in frame.
-3. Follow the repository's shipping rules in AGENTS.md: run `pnpm format`, `pnpm lint`, and `pnpm check`, commit, push to `main`, and confirm the Vercel deployment is ready and https://portfolio.raygen.dev/<slug> shows the new card.
+3. Follow the repository's shipping rules in AGENTS.md: run `pnpm format`, `pnpm lint`, and `pnpm check`, commit, push to `main`, and confirm the Cloudflare deployment is live and https://portfolio.raygen.dev/<slug> shows the new card.
