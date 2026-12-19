@@ -19,7 +19,7 @@ SvelteKit 3 + Svelte 5 (runes) + Tailwind CSS 4 + shadcn-svelte (Nova style, Gei
 ## Shipping
 
 - Push working changes straight to `main`. No feature branches or PRs; you are authorized to push.
-- `pnpm build` writes the Worker to `.cloudflare/output`; deploy it as the `67folio` Worker (custom domain portfolio.raygen.dev). After pushing, confirm the deployment is ready and https://portfolio.raygen.dev serves the change.
+- Every push to `main` deploys to the Cloudflare Worker `67folio` (custom domain portfolio.raygen.dev) through Workers Builds in about three minutes (`pnpm run build`, then `cf deploy --prebuilt`). After pushing, confirm the deployment is ready and https://portfolio.raygen.dev serves the change.
 - Code is either in progress (local, not on GitHub) or shipped (on `main`, deploying or deployed). Push only once it works.
 - Tests are mostly not worth it. Write as few as possible, ideally none; verify by running the app instead.
 
